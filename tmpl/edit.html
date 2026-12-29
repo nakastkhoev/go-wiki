@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Редактирование {{.Title}} — Моя Wiki</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f3f5f9;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 35px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            margin-bottom: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            margin-bottom: 25px;
+            color: #78909c;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 350px;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            background-color: #2563eb;
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .cancel {
+            padding: 11px 17px;
+            border-radius: 7px;
+            background-color: #e9eef5;
+            color: #334155;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .cancel:hover {
+            background-color: #dce4ee;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="logo">Моя Wiki</div>
+
+        <h1>Редактирование: {{.Title}}</h1>
+
+        <p class="description">
+            Внесите необходимые изменения и нажмите «Сохранить».
+        </p>
+
+        <form action="/save/{{.Title}}" method="POST">
+
+            <label for="body">Содержимое страницы</label>
+
+            <textarea
+                id="body"
+                name="body"
+                rows="20"
+                autofocus
+            >{{printf "%s" .Body}}</textarea>
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Сохранить
+                </button>
+
+                <a class="cancel" href="/">
+                    На главную
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
