@@ -57,7 +57,7 @@ git clone <repository-url>
 2. Navigate to the project directory:
 
 ```bash
-cd gowiki
+cd go-wiki
 ```
 
 3. Run the application:
